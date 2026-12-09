@@ -367,28 +367,28 @@ Vitis versions, see the `Vitis README <./vitis/README.html>`__.
      - FPGA Developer AMI ID (us-east-1)
      - Vivado/Vitis Version
      - Operating System Version
-   * - 1.19.3
-     - `ami-0ade775ce1137d8d3 <http://aws.amazon.com/marketplace/pp/prodview-7mukkbz7l2uvu>`__
+   * - 1.19.5
+     - `ami-00a9175da40155cbe <http://aws.amazon.com/marketplace/pp/prodview-7mukkbz7l2uvu>`__
      - 2025.2
      - Rocky Linux 8.10 (4.18.0-553.36.1.el8_10.x86_64)
-   * - 1.19.2
-     - `ami-017bd23ff95264395 <http://aws.amazon.com/marketplace/pp/prodview-tcl7sjgreh6bq>`__
+   * - 1.19.4
+     - `ami-01d857e067d2bbed4 <http://aws.amazon.com/marketplace/pp/prodview-tcl7sjgreh6bq>`__
      - 2025.2
      - Ubuntu 24.04 (kernel 6.8.0-1021-aws)
-   * - 1.18.2
-     - `ami-0850e21ed2dded9d6 <http://aws.amazon.com/marketplace/pp/prodview-7mukkbz7l2uvu>`__
+   * - 1.18.4
+     - `ami-0767c02085ea127b2 <http://aws.amazon.com/marketplace/pp/prodview-7mukkbz7l2uvu>`__
      - 2025.1
      - Rocky Linux 8.10 (4.18.0-553.36.1.el8_10.x86_64)
-   * - 1.18.1
-     - `ami-0bba7ad55f85d021d <http://aws.amazon.com/marketplace/pp/prodview-tcl7sjgreh6bq>`__
+   * - 1.18.3
+     - `ami-07d5531ae224928a0 <http://aws.amazon.com/marketplace/pp/prodview-tcl7sjgreh6bq>`__
      - 2025.1
      - Ubuntu 24.04 (kernel 6.8.0-1021-aws)
-   * - 1.17.1
-     - `ami-059eadfeb949bc072 <http://aws.amazon.com/marketplace/pp/prodview-tcl7sjgreh6bq>`__
+   * - 1.17.3
+     - `ami-085118536523d9c3e <http://aws.amazon.com/marketplace/pp/prodview-tcl7sjgreh6bq>`__
      - 2024.2
      - Ubuntu 24.04 (kernel 6.8.0-1021-aws)
-   * - 1.16.2
-     - `ami-0b655f161063b404a <https://aws.amazon.com/marketplace/pp/prodview-f5kjsenkfkz5u>`__
+   * - 1.16.4
+     - `ami-0b4f5dc74545af759 <https://aws.amazon.com/marketplace/pp/prodview-f5kjsenkfkz5u>`__
      - 2024.1 (Vivado HDK only)
      - Ubuntu 22.04.5 (kernel 6.8.0-1018-aws)
 

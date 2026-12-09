@@ -1,5 +1,12 @@
 # F2 Developer Kit Release Notes
 
+## v2.4.1
+
+* Updated [the User Guide](./User_Guide_AWS_EC2_FPGA_Development_Kit.md) with the latest AMI IDs in us-east-1.
+  * [Ubuntu 24.04 FPGA Developer AMIs (2024.2, 2025.1, and 2025.2)](https://aws.amazon.com/marketplace/pp/prodview-tcl7sjgreh6bq)
+  * [Ubuntu 22.04 FPGA Developer AMI (2024.1)](https://aws.amazon.com/marketplace/pp/prodview-f5kjsenkfkz5u)
+  * [Rocky Linux 8.10 FPGA Developer AMI (2025.1 and 2025.2)](https://aws.amazon.com/marketplace/pp/prodview-7mukkbz7l2uvu)
+
 ## v2.4.0
 
 * Released the [XDMA Shell](./User_Guide_AWS_EC2_FPGA_Development_Kit.md#aws-shells) (`0x10052623`), which adds a built-in DMA engine. Build a CL for it with `aws_build_dcp_from_cl.py --mode xdma_shell`; the [Small Shell](./User_Guide_AWS_EC2_FPGA_Development_Kit.md#aws-shells) (`0x10212415`) remains the default
