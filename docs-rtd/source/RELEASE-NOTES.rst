@@ -1,6 +1,20 @@
 F2 Developer Kit Release Notes
 ==============================
 
+v2.4.1
+------
+
+- Updated `the User
+  Guide <./User-Guide-AWS-EC2-FPGA-Development-Kit.html>`__ with the
+  latest AMI IDs in us-east-1.
+
+  - `Ubuntu 24.04 FPGA Developer AMIs (2024.2, 2025.1, and
+    2025.2) <https://aws.amazon.com/marketplace/pp/prodview-tcl7sjgreh6bq>`__
+  - `Ubuntu 22.04 FPGA Developer AMI
+    (2024.1) <https://aws.amazon.com/marketplace/pp/prodview-f5kjsenkfkz5u>`__
+  - `Rocky Linux 8.10 FPGA Developer AMI (2025.1 and
+    2025.2) <https://aws.amazon.com/marketplace/pp/prodview-7mukkbz7l2uvu>`__
+
 v2.4.0
 ------
 
