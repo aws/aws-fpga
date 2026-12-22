@@ -18,7 +18,7 @@ certifi==2026.10.19
     # via requests
 charset-normalizer==3.4.3
     # via requests
-docutils==0.19
+docutils==0.23.1
     # via
     #   -r requirements.in
     #   pydata-sphinx-theme
