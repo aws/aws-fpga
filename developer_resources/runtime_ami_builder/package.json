@@ -34,7 +34,7 @@
     "test-exclude": "^8.0.0"
   },
   "dependencies": {
-    "aws-cdk-lib": "^2.266.0",
+    "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.0.0",
     "eslint-config-prettier": "^9.0.0",
     "jsonc-parser": "^3.3.1",
