@@ -89,7 +89,7 @@ module sde_h2c_buf #(parameter bit DESC_TYPE = 0,  // 0 - Regular, 1 - Compact
 
     );
 
-   localparam BUF_AUX_WIDTH = DESC_TYPE ? BUF_ADDR_WIDTH : BUF_ADDR_WIDTH + USER_BIT_WIDTH;
+   localparam BUF_AUX_WIDTH = DESC_TYPE ? BUF_ADDR_WIDTH + 1 : BUF_ADDR_WIDTH + 1 + USER_BIT_WIDTH;
    localparam PCIM_DATA_WIDTH_BYTES = PCIM_DATA_WIDTH >> 3;
    localparam BUF_SIZE_BYTES = BUF_DEPTH * (PCIM_DATA_WIDTH>>3);
    localparam BUF_DEPTH_MINUS1 = BUF_DEPTH - 1;
@@ -217,7 +217,7 @@ module sde_h2c_buf #(parameter bit DESC_TYPE = 0,  // 0 - Regular, 1 - Compact
    logic                               aux_ram_wr_ptr_msb;
    logic                               aux_ram_rd_ptr_msb;
    logic [USER_BIT_WIDTH-1:0]          aux_out_user;
-   logic [BUF_ADDR_RAM_IDX_WIDTH-1:0]  aux_out_eop_wr_ptr;
+   logic [BUF_ADDR_RAM_IDX_WIDTH:0]    aux_out_eop_wr_ptr; // Includes wrap (MSB) bit
    logic [PCIM_ADDR_BYTE_IDX_WIDTH-1:0] aux_out_num_bytes_minus1;
    logic                                aux_out_valid;
 
@@ -226,8 +226,8 @@ module sde_h2c_buf #(parameter bit DESC_TYPE = 0,  // 0 - Regular, 1 - Compact
    // AUX FT FIFO
    assign aux_ram_wr = buf_wr_en & dm_buf_eop;
    assign aux_ram_waddr = aux_ram_wr_ptr;
-   assign aux_ram_wdata = DESC_TYPE ? {buf_wr_ptr, dm_buf_num_bytes_minus1} :
-                          {dm_buf_user, buf_wr_ptr, dm_buf_num_bytes_minus1};
+   assign aux_ram_wdata = DESC_TYPE ? {buf_wr_ptr_msb, buf_wr_ptr, dm_buf_num_bytes_minus1} :
+                          {dm_buf_user, buf_wr_ptr_msb, buf_wr_ptr, dm_buf_num_bytes_minus1};
 
    assign aux_ram_rd = aux_ram_pop;
    assign aux_ram_raddr = aux_ram_rd_ptr;
@@ -320,12 +320,12 @@ module sde_h2c_buf #(parameter bit DESC_TYPE = 0,  // 0 - Regular, 1 - Compact
    assign buf_rd_en = ~buf_empty & ~op_stall;
 
    logic stg0_op_valid;
-   logic [BUF_ADDR_RAM_IDX_WIDTH-1:0] stg0_op_buf_rd_addr;
+   logic [BUF_ADDR_RAM_IDX_WIDTH:0] stg0_op_buf_rd_addr;
    logic pl0_op_valid;
-   logic [BUF_ADDR_RAM_IDX_WIDTH-1:0] pl0_op_buf_rd_addr;
+   logic [BUF_ADDR_RAM_IDX_WIDTH:0] pl0_op_buf_rd_addr;
 
    assign stg0_op_valid = buf_rd_en;
-   assign stg0_op_buf_rd_addr = buf_rd_ptr;
+   assign stg0_op_buf_rd_addr = {buf_rd_ptr_msb, buf_rd_ptr};
 
    always @(posedge clk)
      if (!rst_n) begin
@@ -339,18 +339,18 @@ module sde_h2c_buf #(parameter bit DESC_TYPE = 0,  // 0 - Regular, 1 - Compact
 
    // Stage 1 - Get RAM Data
    logic stg1_op_valid;
-   logic [BUF_ADDR_RAM_IDX_WIDTH-1:0] stg1_op_buf_rd_addr;
+   logic [BUF_ADDR_RAM_IDX_WIDTH:0] stg1_op_buf_rd_addr;
    logic [PCIM_DATA_WIDTH-1:0]        stg1_op_data;
    logic                              stg1_op_ovf;
    logic [PCIM_DATA_WIDTH-1:0]        stg1_op_ovf_data;
-   logic [BUF_ADDR_RAM_IDX_WIDTH-1:0] stg1_op_ovf_buf_rd_addr;
+   logic [BUF_ADDR_RAM_IDX_WIDTH:0] stg1_op_ovf_buf_rd_addr;
 
    logic pl1_op_valid;
-   logic [BUF_ADDR_RAM_IDX_WIDTH-1:0] pl1_op_buf_rd_addr;
+   logic [BUF_ADDR_RAM_IDX_WIDTH:0] pl1_op_buf_rd_addr;
    logic [PCIM_DATA_WIDTH-1:0]        pl1_op_data;
    logic                              pl1_op_ovf;
    logic [PCIM_DATA_WIDTH-1:0]        pl1_op_ovf_data;
-   logic [BUF_ADDR_RAM_IDX_WIDTH-1:0] pl1_op_ovf_buf_rd_addr;
+   logic [BUF_ADDR_RAM_IDX_WIDTH:0] pl1_op_ovf_buf_rd_addr;
 
    assign stg1_op_valid = pl0_op_valid || pl1_op_ovf;
    assign stg1_op_data = pl1_op_ovf ? pl1_op_ovf_data : buf_ram_rdata;
